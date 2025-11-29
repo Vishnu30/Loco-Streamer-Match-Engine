@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loco Streamer Match Engine – Concept Product</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="logo-mark">L</div>
+      <div>
+        <h1>Loco Streamer Match Engine</h1>
+        <p>Find creators that match your vibe, not just your game.</p>
+      </div>
+    </div>
+    <span class="tag">Concept demo • Not an official Loco tool</span>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: INPUTS -->
+    <section class="panel left">
+      <h2 class="panel-title">Pick your vibe</h2>
+      <p class="panel-subtitle">Start with a quick mood, then tune the knobs if you want.</p>
+
+      <div class="mood-row">
+        <button class="mood-card" data-energy="chill" data-community="wholesome" data-watch="lurker" data-mood="chillFun">
+          😌 I want to chill out and have fun
+        </button>
+        <button class="mood-card" data-energy="high" data-community="competitive" data-watch="active" data-mood="sweaty">
+          🔥 I want high-energy, sweaty gameplay
+        </button>
+        <button class="mood-card" data-energy="balanced" data-community="chaotic" data-watch="active" data-mood="bgFun">
+          😂 I want a fun stream in the background
+        </button>
+        <button class="mood-card" data-energy="balanced" data-community="wholesome" data-watch="loyal" data-mood="loyalFan">
+          💛 I want someone I can follow long-term
+        </button>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-title">Basic preferences</h3>
+        <div class="grid">
+          <div class="field">
+            <label>Preferred Game</label>
+            <select id="games">
+              <option value="any">No strong preference</option>
+              <option value="bgmi">BGMI</option>
+              <option value="valorant">Valorant</option>
+              <option value="gta">GTA RP</option>
+              <option value="fifa">FIFA</option>
+              <option value="variety">Variety streamer</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Energy level</label>
+            <select id="energy">
+              <option value="chill">Chill / Low energy</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="high">High energy / Hype</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Community vibe</label>
+            <select id="community">
+              <option value="wholesome">Wholesome / Positive</option>
+              <option value="chaotic">Chaotic / Spammy fun</option>
+              <option value="competitive">Competitive / Tryhard</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Watch style</label>
+            <select id="watchStyle">
+              <option value="lurker">Silent lurker</option>
+              <option value="active">Active chatter</option>
+              <option value="loyal">Loyal, long sessions</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-title">Quick persona quiz</h3>
+        <div class="grid grid-1">
+          <div class="field">
+            <label>What matters most to you?</label>
+            <select id="qFocus">
+              <option value="entertainment">Being entertained and laughing</option>
+              <option value="skill">Watching high-skill gameplay</option>
+              <option value="community">Feeling part of a community</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>How do you usually watch?</label>
+            <select id="qContext">
+              <option value="background">In the background while doing other stuff</option>
+              <option value="lockedIn">Fully focused, following every play</option>
+              <option value="social">While chatting with friends / community</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>How do you feel about spicy / toxic humour?</label>
+            <select id="qSpice">
+              <option value="low">Keep it low, I prefer chill</option>
+              <option value="medium">Some spice is fine</option>
+              <option value="high">I don’t mind chaos & roasts</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn primary" id="matchBtn">
+        ⚡ Find my streamers
+      </button>
+    </section>
+
+    <!-- RIGHT: OUTPUTS -->
+    <section class="panel right">
+      <div id="emptyState" class="empty-state">
+        <h2>See your perfect creator matches</h2>
+        <p>
+          Pick a mood or tune your preferences on the left. We’ll match you with creators based on
+          style, community vibe, and how you actually watch streams — not just the game.
+        </p>
+        <ul>
+          <li>Viewer micro-persona with a fun title</li>
+          <li>Top creator matches with compatibility scores</li>
+          <li>Separate community match & style DNA</li>
+          <li>Radar of rising creators you’re likely to love</li>
+        </ul>
+      </div>
+
+      <div id="resultsWrapper" class="hidden">
+        <section class="results-section">
+          <div class="section-header">
+            <h3>Your viewer persona</h3>
+          </div>
+          <div id="personaSummary" class="persona-summary"></div>
+        </section>
+
+        <section class="results-section">
+          <div class="section-header">
+            <h3>Rising creators radar</h3>
+            <span class="chip">Top picks based on your vibe</span>
+          </div>
+          <div id="risingList" class="rising-grid"></div>
+        </section>
+
+        <section class="results-section">
+          <div class="section-header">
+            <h3>Top creator matches</h3>
+            <span class="chip chip-soft">Overall match • Community match • Style DNA</span>
+          </div>
+          <div id="matchList" class="match-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Designed as a concept product for Loco • Static demo showcasing product thinking.</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
